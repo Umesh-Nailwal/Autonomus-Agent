@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>AI Agent</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <script type="module" src="{{ url_for('static', filename='js/chat.js') }}"></script>
+  <main class="chat-app">
+    <header class="chat-header">
+      <a class="brand" href="#" aria-label="Chat home">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <span>Chat Bot</span>
+      </a>
+      {% if session.get("user_id") %}
+      <div class="header-profile" aria-label="Your profile">
+        <span class="profile-avatar">{{ avatar }}</span>
+        <span class="profile-name">{{ session["username"] }}</span>
+      </div>
+      {% endif %}
+    </header>
+
+    <section class="conversation" aria-label="Conversation">
+      <div class="welcome-message">
+        <span class="welcome-icon" aria-hidden="true">✦</span>
+        <h1>Your conversations start here</h1>
+        <p>Type a message below to get started.</p>
+      </div>
+      <div class="message-list" id="message-list" aria-live="polite"></div>
+    </section>
+
+    <form class="message-composer" id="message-form">
+      <label class="sr-only" for="message-input">Type a message</label>
+      <textarea
+        id="message-input"
+        name="message"
+        rows="3"
+        placeholder="Write a message..."
+        autocomplete="off"
+      ></textarea>
+      <button class="send-button" type="submit" aria-label="Send message" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 3 10 14"></path>
+          <path d="m21 3-7 18-4-7-7-4 18-7Z"></path>
+        </svg>
+      </button>
+      <span class="composer-hint">Enter to send · Shift + Enter for a new line</span>
+    </form>
+  </main>
+</body>
+</html>
