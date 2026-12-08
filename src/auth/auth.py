@@ -6,10 +6,10 @@ from sqlite3 import IntegrityError
 
 auth_bp = Blueprint("auth", __name__)
 
-@auth_bp.route("/signup", methods=["GET", "POST"])
-def signup():
+@auth_bp.route("/register", methods=["GET", "POST"])
+def register():
     if "user_id" in session:
-        return redirect(url_for('home'))
+        return redirect(url_for('main.home'))
     if request.method == "POST":
         conn = get_conn()
 
@@ -31,13 +31,13 @@ def signup():
 
         finally:
             conn.close()
-    return render_template("signup.html")
+    return render_template("register.html")
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
     if "user_id" in session:
-        return redirect(url_for('home'))
+        return redirect(url_for('main.home'))
     if request.method == "POST":
         try: 
             conn = get_conn()
@@ -48,6 +48,11 @@ def login():
             (data["username"],)
             ).fetchone()
             conn.close()
+
+            if not user:
+                return jsonify({"error":True, 
+                "message":f"User with this username:{data['username']} doesn't exist"})
+            
             if user and check_password_hash(user["password"], data["password"]):
                 session["user_id"] = user["id"]              
                 session["username"] = user["username"]
@@ -64,4 +69,4 @@ def login():
 @login_required
 def logout():
     session.clear()
-    return redirect(url_for("auth.login"))
+    return redirect(url_for("main.home"))

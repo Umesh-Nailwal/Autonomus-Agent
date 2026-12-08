@@ -19,6 +19,7 @@ form.addEventListener("submit", (event) =>{
     if(!welcomeMessage.classList.contains('is-hidden')){
         welcomeMessage.classList.add('is-hidden');
     }
+    input.scrollIntoView({ behavior: 'smooth', block: 'end' });
     // format the textarea of input
     input.value = '';
     input.style.height = 'auto';
@@ -42,6 +43,7 @@ form.addEventListener("submit", (event) =>{
             message.className = 'receive-message'
             message.innerHTML = `<span class="error-text">${data.message}</span>`
             messageList.append(message)
+            message.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         // checks for success and shows the message to the user
         if(data.ok){
@@ -50,6 +52,7 @@ form.addEventListener("submit", (event) =>{
             let llm_reply= marked.parse(data.message)
             message.innerHTML = `${(llm_reply)}`
             messageList.append(message) 
+            message.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     })
     .catch(err=>{

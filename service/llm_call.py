@@ -1,4 +1,5 @@
-from openai import OpenAI, AsyncOpenAI
+from openai import AsyncOpenAI
+from service.memory import add_history, get_history, History
 import asyncio
 import os
 
@@ -13,5 +14,8 @@ async def ask_groq(input):
     )
     return  response.output_text
 
-def generate_call(input):
+def generate_call(user_id,role,input):
+    add_history(user_id,role, input)
+    prompt = get_history(user_id)
+
     return asyncio.run(ask_groq(input))

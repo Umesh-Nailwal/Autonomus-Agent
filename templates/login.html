@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register Form</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <main class="form-container">
+    <h1 class="heading">Login Below</h1>
+
+    <form class="form" action="#" method="post" >
+      <!-- Name field -->
+      <div class="form-field">
+        <label for="username">
+          <img src="{{ url_for('static', filename='icons/user.svg') }}" alt="User" class="icon">
+          Name
+        </label>
+        <input type="text" id="username" name="username" placeholder="Your full name" required>
+      </div>
+
+      <!-- Password field -->
+      <div class="form-field">
+        <label for="password">
+          <img src="{{ url_for('static', filename='icons/password.svg') }}" alt="Pasword" class="icon">
+          Pasword
+        </label>
+        <input type="password" id="password" name="password" placeholder="password" required>
+      </div>
+
+      <div class="form-actions">
+        <button class="form-button" type="submit">Login</button>
+      </div>
+    </form>
+  </main>
+
+</body>
+</html>
